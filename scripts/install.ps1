@@ -1,7 +1,7 @@
 # Vect installer (Windows).
-# Usage: irm https://raw.githubusercontent.com/seonglae/vect-app/main/scripts/install.ps1 | iex
+# Usage: irm https://raw.githubusercontent.com/seonglae/vect/main/scripts/install.ps1 | iex
 $ErrorActionPreference = 'Stop'
-$Repo = 'seonglae/vect-app'
+$Repo = 'seonglae/vect'
 # The key every release download is signed with, the one the app's updater trusts.
 $PublicKey = 'RWQY6le0WOYq1SK6aFpv/yMkyKdqnfO+SZ3R+Qf+X0IcnPuBlKsCcOjR'
 # Windows has no verifier for that signature, so minisign 0.12 checks it. Its download is pinned by

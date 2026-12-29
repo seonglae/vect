@@ -1,9 +1,9 @@
 #!/bin/bash
 # Vect installer (macOS / Linux).
-# Usage: curl -fsSL https://raw.githubusercontent.com/seonglae/vect-app/main/scripts/install.sh | bash
+# Usage: curl -fsSL https://raw.githubusercontent.com/seonglae/vect/main/scripts/install.sh | bash
 set -euo pipefail
 
-REPO="seonglae/vect-app"
+REPO="seonglae/vect"
 INSTALL_DIR="${VECT_INSTALL_DIR:-/Applications}"
 # The key every release download is signed with, the one the app's updater trusts.
 PUBLIC_KEY='RWQY6le0WOYq1SK6aFpv/yMkyKdqnfO+SZ3R+Qf+X0IcnPuBlKsCcOjR'
@@ -44,9 +44,9 @@ ARCH="$(uname -m)"
 
 case "$OS-$ARCH" in
   Darwin-arm64) ASSET_PATTERN='_aarch64.dmg' ;;
-  Darwin-x86_64) ASSET_PATTERN='_x64.dmg' ;;
+  Darwin-x86_64) err "There is no Vect for Intel Macs yet" ;;
   Linux-x86_64) ASSET_PATTERN='_amd64.AppImage' ;;
-  Linux-aarch64) ASSET_PATTERN='_aarch64.AppImage' ;;
+  Linux-aarch64) err "There is no Vect for Linux on ARM yet" ;;
   *) err "Unsupported platform: $OS-$ARCH" ;;
 esac
 
@@ -78,9 +78,15 @@ case "$FILENAME" in
     spctl --assess --type execute "$APP_PATH" 2>/dev/null || unmount "macOS does not accept the app as notarized"
     ok "Signed and notarized by Vect's developer"
     info "Copying to $INSTALL_DIR"
-    cp -R "$APP_PATH" "$INSTALL_DIR/"
+    # Beside the one that is there and then in its place: copied over it, the old one's files stay in the new one, and
+    # a Vect that is open loses its own from under it.
+    TARGET="$INSTALL_DIR/$(basename "$APP_PATH")"
+    rm -rf "$TARGET.new"
+    cp -R "$APP_PATH" "$TARGET.new"
     hdiutil detach -quiet "$MOUNT_POINT"
-    ok "Installed to $INSTALL_DIR/$(basename "$APP_PATH")"
+    rm -rf "$TARGET"
+    mv "$TARGET.new" "$TARGET"
+    ok "Installed to $TARGET"
     ;;
   *.AppImage)
     info "Checking the signature"
