@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Source code issues
-    url: https://github.com/seonglae/vect/issues
-    about: Issues in the open-source library (@vect/shared, @vect/ui, @vect/core, vect-core crate) go to the source repo.
+  - name: A question, or something that does not work
+    url: https://vectai.org/support
+    about: The common ones, and what to try first.
   - name: Security vulnerability
-    url: https://github.com/seonglae/vect-app/security/advisories/new
-    about: Report privately via Security Advisories. Do not open a public issue.
+    url: https://github.com/seonglae/vect/security/advisories/new
+    about: Report it privately. Please do not open a public issue.

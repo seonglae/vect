@@ -1,36 +1,34 @@
-name: Install / launch issue
-description: Vect fails to install or launch
+name: Vect does not install or open
+description: The installer fails, or the app does not start
 labels: ["install"]
 body:
-  - type: dropdown
-    id: platform
+  - type: markdown
     attributes:
-      label: Platform
-      options:
-        - macOS (Apple Silicon)
-        - macOS (Intel)
-        - Linux x86_64
-        - Linux ARM
-        - Windows x86_64
+      value: |
+        Vect runs on Macs with Apple silicon on macOS 13.4 or later, on 64-bit Windows 10 and 11, and on 64-bit Linux from Ubuntu 24.04, Debian 13 or Fedora 40 on. There is no build for other computers yet.
+  - type: input
+    id: system
+    attributes:
+      label: System and its version
+      placeholder: macOS 26.2 / Windows 11 25H2 / Ubuntu 24.04
     validations:
       required: true
   - type: dropdown
     id: method
     attributes:
-      label: Install method
+      label: How you installed it
       options:
-        - curl install.sh
-        - Homebrew cask
-        - install.ps1 (Windows)
-        - winget
-        - Manual download (.dmg / .deb / .AppImage / .msi)
+        - install.sh
+        - install.ps1
+        - Download from the releases page
+        - Vect updated itself
     validations:
       required: true
   - type: textarea
     id: output
     attributes:
-      label: Output / error
-      description: Exact stderr or installer dialog text. Quote OS-level messages verbatim.
+      label: What it says
+      description: The exact message, from the terminal or the window
       render: shell
     validations:
       required: true

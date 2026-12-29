@@ -1,67 +1,65 @@
 name: Bug report
-description: Report a defect in the Vect desktop app
+description: Something in Vect does not do what it should
 labels: ["bug"]
 body:
   - type: input
     id: version
     attributes:
       label: Vect version
-      description: From the About dialog (or `vect --version`)
-      placeholder: 0.2.0
+      description: It is under Settings → About, and `vect --version` prints it
+      placeholder: 0.3.20
     validations:
       required: true
   - type: dropdown
     id: platform
     attributes:
-      label: Platform
+      label: System
       options:
-        - macOS (Apple Silicon)
-        - macOS (Intel)
-        - Linux x86_64
-        - Linux ARM
-        - Windows x86_64
+        - macOS
+        - Windows
+        - Linux (AppImage)
+        - Linux (.deb)
     validations:
       required: true
   - type: input
     id: os-version
     attributes:
-      label: OS version
-      placeholder: macOS 15.2 / Ubuntu 24.04 / Windows 11 23H2
+      label: Its version
+      placeholder: macOS 26.2 / Windows 11 25H2 / Ubuntu 24.04
     validations:
       required: true
   - type: textarea
-    id: agents
-    attributes:
-      label: Agent CLIs installed
-      description: Output of `which claude codex gemini opencode openclaw 2>/dev/null` plus their versions
-      render: shell
-  - type: textarea
     id: repro
     attributes:
-      label: Reproduction steps
-      description: Numbered steps. Smaller is better.
+      label: How to make it happen
+      description: Numbered steps. The fewer the better.
       placeholder: |
-        1. Open Vect
-        2. Cmd+N, select Claude
-        3. Type "foo"
-        4. Observe ...
+        1. Open a project
+        2. Mod+N, choose Claude Code
+        3. …
     validations:
       required: true
   - type: textarea
     id: expected
     attributes:
-      label: Expected behavior
+      label: What you expected
     validations:
       required: true
   - type: textarea
     id: actual
     attributes:
-      label: Actual behavior
+      label: What happened instead
     validations:
       required: true
   - type: textarea
+    id: agents
+    attributes:
+      label: Agents
+      description: If an agent is part of it, what `vect doctor` prints. Take out anything private.
+      render: shell
+  - type: textarea
     id: logs
     attributes:
-      label: Logs
-      description: From `~/.vect/app.log` (last 50 lines around the issue) or DevTools console
+      label: Log
+      description: The last lines of `~/.vect/app.log` from around then. Take out anything private.
       render: shell

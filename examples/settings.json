@@ -2,19 +2,16 @@
   "defaultAgent": "claude-code",
   "defaultMode": "collab",
   "defaultCollabStrategy": "shared_and_room",
-  "theme": "paper",
-  "darkMode": "system",
-  "autoAnswerCandidates": true,
+  "themeId": "newspaper",
+  "colorScheme": "system",
   "toolOutputFolded": true,
   "toolOutputMaxHeight": 192,
   "customSlashCommands": [
-    { "command": "/test", "template": "Run pnpm test and report failures inline.", "category": "Custom" },
-    { "command": "/review", "template": "Review the last commit. Look for bugs, perf issues, and style violations.", "category": "Custom" }
+    { "command": "/test", "description": "Run the tests", "message": "Run the tests and report failures here." },
+    { "command": "/review", "description": "Review the last commit", "message": "Review the last commit for bugs, slow paths and style." }
   ],
-  "keybindings": {
-    "command-palette": "Cmd+K",
-    "quick-switcher": "Cmd+J",
-    "project-switcher": "Cmd+Shift+J",
-    "toggle-dark": "Ctrl+Shift+L"
+  "keybindingOverrides": {
+    "pane.focusNext": "Mod+Alt+N",
+    "pane.zoom": ""
   }
 }

@@ -1,20 +1,9 @@
-# Security Policy
+# Security
 
-## Reporting a vulnerability
+Report a vulnerability [privately on GitHub](https://github.com/seonglae/vect/security/advisories/new), never in a public issue. The report goes to Vect's owner. Please include the steps to reproduce it and who could be affected.
 
-Report security issues privately via [GitHub Security Advisories](https://github.com/seonglae/vect-app/security/advisories/new).
+We welcome reports about the desktop app, the `vect` command, the relay at relay.vectai.org, the phone app and vectai.org. A weakness in an agent's own program, such as Claude Code or Codex, belongs with the company that makes it.
 
-Do **not** open a public issue for vulnerabilities. Source-level issues may also be reported in [seonglae/vect](https://github.com/seonglae/vect/security/advisories/new).
+Use your own data, don't read anyone else's or overload the service, and give us time to fix the problem before you make it public. We'll answer you, fix the vulnerability and credit you if you'd like.
 
-## Scope
-
-- Vect desktop binary (Tauri shell + bundled webview)
-- Agent CLI integration paths (Claude / Codex / Gemini / OpenCode / OpenClaw)
-- CRDT WebSocket server (`127.0.0.1:9877`)
-- MCP server configurations distributed via this repository
-
-## Out of scope
-
-- Vulnerabilities in the underlying agent CLIs (report upstream)
-- Issues requiring physical access to the user's machine
-- Issues that depend on an attacker-controlled `~/.vect/` directory
+What protects your rooms, and what the relay can and cannot read: [vectai.org/security](https://vectai.org/security).
