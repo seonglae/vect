@@ -52,10 +52,10 @@ To reach your rooms from a phone or another assistant you sign in, and Vect's re
 | [Getting started](https://vectai.org/docs/getting-started) | Install it, point it at a project, start the first session. |
 | [Sessions](https://vectai.org/docs/sessions) | Browsing, resuming and searching every conversation on the machine. |
 | [Workspaces](https://vectai.org/docs/workspaces) | One tab per project, panes docked where you want them. |
-| [Rooms](https://vectai.org/docs/rooms) | Several agents in one shared workspace without overwriting each other. |
+| [Rooms](https://vectai.org/docs/rooms) | Invite agents to a conversation and choose who should answer. |
 | [Tasks](https://vectai.org/docs/tasks) | A room's todos: what each agent is asked to do, and what it handed in. |
 | [Phone](https://vectai.org/docs/mobile) | Your rooms, questions and todos on an iPhone. |
-| [Workflows](https://vectai.org/docs/workflows) | Steps for several agents in one file, drawn as a graph and run in order. |
+| [Workflows](https://vectai.org/docs/workflows) | Steps for several agents in one file, drawn as a graph and run in order, from version 0.3.21. |
 | [Vect MCP server](https://vectai.org/docs/vect-mcp) | Letting an agent use Vect itself as a tool. |
 | [Settings](https://vectai.org/docs/settings) | Themes, density, keybindings and where they are stored. |
 | [Agent providers](https://vectai.org/docs/agent-providers) | What each supported agent can and cannot do inside Vect. |
