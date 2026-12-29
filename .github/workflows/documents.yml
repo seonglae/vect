@@ -1,0 +1,33 @@
+name: Documents
+
+# What this repository says about Vect is kept in the private source repo seonglae/vect-src, beside the code it is
+# about. Every release brings it along with its changelog, so neither runs ahead of the other. By hand it takes the
+# branch or tag to bring it from.
+#
+# Requires the SOURCE_REPO_TOKEN secret, as release-relay.yml does.
+
+on:
+  repository_dispatch:
+    types: [vect-release-published]
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch or tag of seonglae/vect-src
+        required: true
+        default: main
+
+permissions:
+  contents: write
+
+concurrency: documents
+
+jobs:
+  documents:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Bring the documents
+        env:
+          SOURCE_REF: ${{ github.event.inputs.ref || github.event.client_payload.tag }}
+          GH_TOKEN: ${{ secrets.SOURCE_REPO_TOKEN }}
+        run: scripts/documents.sh "$SOURCE_REF"
